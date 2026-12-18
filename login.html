@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Login | CyberShield{% endblock %}
+
+{% block content %}
+
+<div class="login-wrapper">
+
+    <div class="login-card">
+
+        <div class="login-icon">🎭</div>
+
+        <p class="eyebrow">SECURE ACCESS PORTAL</p>
+
+        <h1>Welcome Back</h1>
+
+        <p class="muted">
+            Login to access the CyberShield security dashboard.
+        </p>
+
+
+        <form method="POST">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label>Username</label>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter username"
+                autocomplete="username"
+                required
+            >
+
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter password"
+                autocomplete="current-password"
+                required
+            >
+
+
+            <button type="submit" class="primary-button">
+
+                SECURE LOGIN →
+
+            </button>
+
+        </form>
+
+
+        <div class="demo-info">
+
+            <p>DEMO LOGIN DETAILS</p>
+
+            <span>Username: admin</span>
+
+            <span>Password: Demo@12345</span>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

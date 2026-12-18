@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} | CyberShield{% endblock %}
+
+{% block content %}
+
+
+<section class="page-heading">
+
+    <p class="eyebrow">CYBERSHIELD SECURITY MODULE</p>
+
+    <h1>{{ icon }} {{ title }}</h1>
+
+    <p class="muted">{{ subtitle }}</p>
+
+</section>
+
+
+{% if module == "authentication" %}
+
+<section class="panel">
+
+    <h2>🔐 Authentication Overview</h2>
+
+    <p class="muted">
+        Authentication confirms the identity of a user
+        before granting access to an application.
+    </p>
+
+    <div class="feature-grid">
+
+        <div class="feature-box">
+            <h3>Password Security</h3>
+            <p>Review password storage and password policies.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>Session Security</h3>
+            <p>Review secure session and cookie settings.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>Login Protection</h3>
+            <p>Review login validation and access handling.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+{% elif module == "api" %}
+
+<section class="panel">
+
+    <h2>🛡️ API Security Overview</h2>
+
+    <p class="muted">
+        APIs allow applications to exchange data.
+        Security controls help protect API resources.
+    </p>
+
+    <div class="feature-grid">
+
+        <div class="feature-box">
+            <h3>Authorization</h3>
+            <p>Review whether API resources require proper access.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>Response Handling</h3>
+            <p>Review structured API responses.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>Access Control</h3>
+            <p>Review protected API endpoint access.</p>
+        </div>
+
+    </div>
+
+
+    <h3 class="sub-heading">Sample Protected API</h3>
+
+    <p class="muted">
+        Click below to view the sample JSON response.
+    </p>
+
+    <a href="{{ url_for('api_profile') }}"
+       target="_blank"
+       class="primary-button api-button">
+
+        VIEW SAMPLE API RESPONSE →
+
+    </a>
+
+</section>
+
+
+{% elif module == "input" %}
+
+<section class="panel">
+
+    <h2>🧪 Input Validation Demo</h2>
+
+    <p class="muted">
+        Enter normal text to test basic server-side validation.
+    </p>
+
+
+    <form method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>Enter Sample Text</label>
+
+        <input
+            type="text"
+            name="user_input"
+            maxlength="200"
+            placeholder="Enter your text here..."
+            required
+        >
+
+        <button type="submit" class="primary-button">
+
+            CHECK INPUT →
+
+        </button>
+
+    </form>
+
+
+    {% if result %}
+
+    <div class="result-box">
+
+        <h3>Validation Result</h3>
+
+        <p>{{ result }}</p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endif %}
+
+
+<section class="section-heading">
+
+    <p class="eyebrow">ASSESSMENT DETAILS</p>
+
+    <h2>Security Checks</h2>
+
+</section>
+
+
+<section class="check-list">
+
+    {% for check in checks %}
+
+    <div class="check-card">
+
+        <div>
+
+            <h3>{{ check.title }}</h3>
+
+            <p class="muted">
+                {{ check.description }}
+            </p>
+
+        </div>
+
+        <span class="risk-badge {{ check.severity|lower }}">
+            {{ check.severity }}
+        </span>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+
+<a href="{{ url_for('dashboard') }}" class="back-link">
+
+    ← BACK TO DASHBOARD
+
+</a>
+
+
+{% endblock %}

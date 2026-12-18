@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CyberShield{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+
+    <p class="eyebrow">CYBER SECURITY CONTROL CENTER</p>
+
+    <h1>Welcome to <span class="green">CyberShield</span></h1>
+
+    <p class="muted">
+        Your educational web application security assessment dashboard.
+    </p>
+
+</section>
+
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon">📊</div>
+
+        <p>Total Findings</p>
+
+        <h2>{{ total }}</h2>
+
+    </div>
+
+
+    <div class="stat-card high-card">
+
+        <div class="stat-icon">🔴</div>
+
+        <p>High Severity</p>
+
+        <h2>{{ high }}</h2>
+
+    </div>
+
+
+    <div class="stat-card medium-card">
+
+        <div class="stat-icon">🟡</div>
+
+        <p>Medium Severity</p>
+
+        <h2>{{ medium }}</h2>
+
+    </div>
+
+
+    <div class="stat-card low-card">
+
+        <div class="stat-icon">🟢</div>
+
+        <p>Low Severity</p>
+
+        <h2>{{ low }}</h2>
+
+    </div>
+
+</section>
+
+
+<section class="section-heading">
+
+    <p class="eyebrow">SECURITY MODULES</p>
+
+    <h2>Explore Security Center</h2>
+
+    <p class="muted">
+        Select a module to explore its related security features.
+    </p>
+
+</section>
+
+
+<section class="module-grid">
+
+
+    <a href="{{ url_for('authentication') }}"
+       class="module-card">
+
+        <div class="module-icon">🔐</div>
+
+        <h3>Authentication Security</h3>
+
+        <p>
+            Explore login security, password policies,
+            and session management.
+        </p>
+
+        <span>OPEN MODULE →</span>
+
+    </a>
+
+
+    <a href="{{ url_for('api_testing') }}"
+       class="module-card">
+
+        <div class="module-icon">🛡️</div>
+
+        <h3>API Security</h3>
+
+        <p>
+            Explore API authorization, access controls,
+            and sample API responses.
+        </p>
+
+        <span>OPEN MODULE →</span>
+
+    </a>
+
+
+    <a href="{{ url_for('input_testing') }}"
+       class="module-card">
+
+        <div class="module-icon">🧪</div>
+
+        <h3>Input Validation</h3>
+
+        <p>
+            Test basic text validation and
+            server-side input handling.
+        </p>
+
+        <span>OPEN MODULE →</span>
+
+    </a>
+
+
+    <a href="{{ url_for('report') }}"
+       class="module-card">
+
+        <div class="module-icon">📑</div>
+
+        <h3>Security Reports</h3>
+
+        <p>
+            View sample security findings,
+            severity levels, and assessment details.
+        </p>
+
+        <span>OPEN MODULE →</span>
+
+    </a>
+
+</section>
+
+{% endblock %}

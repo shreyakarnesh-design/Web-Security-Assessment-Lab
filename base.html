@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}CyberShield{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="background-grid"></div>
+
+<header class="navbar">
+
+    <a href="{{ url_for('dashboard') if session.get('username') else url_for('login') }}"
+       class="brand">
+
+        <span class="brand-icon">🎭</span>
+
+        <span>CYBER<span class="green">SHIELD</span></span>
+
+    </a>
+
+
+    {% if session.get('username') %}
+
+    <nav>
+
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+        <a href="{{ url_for('authentication') }}">Authentication</a>
+
+        <a href="{{ url_for('api_testing') }}">API Security</a>
+
+        <a href="{{ url_for('input_testing') }}">Input Validation</a>
+
+        <a href="{{ url_for('report') }}">Reports</a>
+
+        <form action="{{ url_for('logout') }}"
+              method="POST"
+              class="logout-form">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button class="logout-button">Logout</button>
+
+        </form>
+
+    </nav>
+
+    {% endif %}
+
+</header>
+
+
+<main class="main-content">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% for category, message in messages %}
+
+            <div class="alert {{ category }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
+
+
+    {% block content %}
+
+    {% endblock %}
+
+</main>
+
+
+<footer>
+
+    <p>CYBERSHIELD © 2026</p>
+
+    <p>Educational Web Application Security Assessment Lab</p>
+
+</footer>
+
+</body>
+</html>
